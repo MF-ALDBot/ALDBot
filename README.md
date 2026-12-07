@@ -93,7 +93,19 @@ Film thickness is read from the FilmSense ellipsometer once per cycle; growth ra
 | `ald_robot_fixed` | `ald_robot_fixedParams_exps.py` | Repeats a single fixed parameter set (`config['params']`) for `num_runs` experiments |
 | `ald_robot_sweep` | `ald_param_sweep_measure.py` | Sweeps one parameter at a time over a linear grid (starting from the middle and alternating outward), all other parameters held fixed — used for the independent validation sweeps |
 
-Each driver is configured with a JSON file (`campaign_config_file` setting).
+Each driver is configured with a JSON file (`campaign_config_file` setting) specifying, among other things, `modeled_params`, `param_limits`, `model_output_param`, `output_deviation_variable`, `num_runs`, `num_RMSE_trials`, and — for `ald_robot` — the import paths (`module:ClassName`) of the GP model (`gp_model`) and optimizer function (`optimizer`) to use, and a `prior_datasets_dir` of prior `.h5` runs to seed the model with.
+
+| Key | Description |
+|---|---|
+| `modeled_params` | List of `ald_run` setting names that form the input space of the model |
+| `param_limits` | `[min, max]` for each modeled (or swept) parameter, in the setting's unit; defines the search domain and the input normalization |
+| `model_output_param` | Column of the processed run summary that the model predicts (e.g. `dep_rate_mean`, growth per cycle in nm/cycle) |
+| `output_deviation_variable` | Column holding the standard deviation of the output (e.g. `dep_rate_deviation`), used as per-point measurement noise; if `null`, a noise hyperparameter is fitted instead |
+| `num_runs` | Number of experiments to run (excluding prior runs) |
+| `num_RMSE_trials` | Number of random 80/20 train/test splits used to estimate the model RMSE after each run (0 skips this) |
+| `gp_model` | Import path of the GP model class, e.g. `models.gpmodel_constant_PriorMean:GPModelConstMean` |
+| `optimizer` | Import path of the function that proposes the next parameter set, e.g. `models.get_new_points_with_gp:Get_New_Points_With_GP` |
+| `prior_datasets_dir` | Folder of earlier runs (one sub-folder per run containing its `.h5` file) used to seed the model |
 
 ## Installation
 
