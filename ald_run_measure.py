@@ -16,7 +16,7 @@ class AldRunMeasure(Measurement):
     
     def setup(self):
         
-        # MO Step Parameters
+        # Precursor Step Parameters
         self.settings.New('process_pressure', dtype = int, unit  = 'mTorr', initial = 30, vmin = 0, vmax = 1500)
         self.settings.New('precursor_dose_time', dtype = int, unit = 'ms', initial = 10, vmin = 10, vmax = 10000)
         self.settings.New('ald_valves_delay', dtype = int, unit = 'ms', initial = 10)
@@ -27,7 +27,7 @@ class AldRunMeasure(Measurement):
         self.settings.New('ALD_prep_time', dtype = int, unit='ms', initial = 1000)
         self.settings.New('ALD_purge_time', dtype = int, unit='ms', initial = 1000)
         
-        # Plasma Step Parameters
+        # Co-reactant Step Parameters
         self.settings.New('plasma_pressure', dtype = int, unit = 'mTorr', initial = 30, vmin = 0, vmax = 1500)
         self.settings.New('plasma_duration', dtype = int, unit = 'ms', initial = 1500)
         self.settings.New('N2_plasma_flow_rate', dtype = int, unit = 'sccm', initial = 0, vmin = 0, vmax = 86)
@@ -442,7 +442,7 @@ class AldRunMeasure(Measurement):
                 print('Opening the window purge valve...')
                 self.plc.settings['Valve8_window_purge_open'] = True
                 
-                ## MO Prep Phase
+                ## Precursor Prep Phase
                 #Open the ALD purge flow, if closed
                 self.plc.settings['MFC4_ALD_purge_SP_sccm'] = S['ALD_purge_flow_rate']
                 self.plc.settings['Valve2_ALD_purge_open'] = True
@@ -465,7 +465,7 @@ class AldRunMeasure(Measurement):
                 #Close the ALD purge valve
                 self.plc.settings['Valve2_ALD_purge_open'] = False
                 
-                ## MO Dose phase
+                ## Precursor Dose phase
                 #ALD Valves Sequence
                 print('Starting the ALD valve sequence...')
                 self.plc.settings['start_ALD_Valve1_dose'] = True
@@ -493,7 +493,7 @@ class AldRunMeasure(Measurement):
                         break
                     self.perform_safety_checks()
                 
-                ## MO Purge Phase                
+                ## Precursor Purge Phase                
                 #Time to purge
                 self.plc.settings['Valve2_ALD_purge_open'] = True
                 ald_purge_time_s = S['ALD_purge_time']/1000
@@ -512,7 +512,7 @@ class AldRunMeasure(Measurement):
                 if self.interrupt_measurement_called:
                     break
 
-                ## Plasma Prep Phase
+                ## Co-reactant Prep Phase
                 
                 #Set plasma VAT position
                 #self.vat.settings.target_position.update_value(plasma_vat_position)
@@ -550,7 +550,7 @@ class AldRunMeasure(Measurement):
                     break
                 self.perform_safety_checks()
                 
-                ## Plasma dose Phase
+                ## Co-reactant dose Phase
                 #Strike plasma
                 self.seren_ps.settings['RF_enable'] = True
         
@@ -583,9 +583,9 @@ class AldRunMeasure(Measurement):
                     break
                 self.perform_safety_checks()
                 
-                ## Plasma Purge Prep
+                ## Co-reactant Purge Prep
                 
-                # Close Plasma gases  
+                # Close Co-reactant gases  
                 self.plc.settings['Valve4_plasma_process_gas_open'] = False # MFC1 pre-valve close
                 self.plc.settings['MFC1_H2_SP_sccm'] = 0
                 self.plc.settings['Valve5_plasma_nitrogen_open'] = False # MFC2 pre-valve close
@@ -606,7 +606,7 @@ class AldRunMeasure(Measurement):
                 self.plc.settings['MFC2_N2_plasma_SP_sccm'] = 0          
                 # Note we leave Ar valve and MFC open for purge throughout ALD run
                 '''                
-                ## Plasma Purge Phase
+                ## Co-reactant Purge Phase
                 plasma_purge_time_s = S['plasma_purge_time']/1000
                 t0 =time.monotonic()
                 while (time.monotonic() - t0) < plasma_purge_time_s:

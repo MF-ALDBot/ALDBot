@@ -20,6 +20,13 @@ from ald_robot_fixedParams_exps import ALDRobotFIX
 from ald_param_sweep_measure import ALDRobotSweep
 from ScopeFoundryHW.pico_tc08 import pico_tc08_hw
 
+
+class ALDBotOOSpecLive(OOSpecLive):
+    """Live spectrometer view with both axes labelled (the plugin only labels the x-axis)."""
+    def setup_figure(self):
+        super().setup_figure()
+        self.plot.setLabel('left', 'intensity (counts)')
+
 class ALDBotApp(BaseMicroscopeApp):
     
     name = 'ALDBot'
@@ -37,7 +44,7 @@ class ALDBotApp(BaseMicroscopeApp):
         self.add_hardware(Filmsense_Ellipsometer_HW(self, name='filmsense_ellipsometer'))        
         spec_hw = self.add_hardware(OceanOpticsSpectrometerODirectHW(self))
         
-        self.add_measurement(OOSpecLive(self))
+        self.add_measurement(ALDBotOOSpecLive(self))
         
         self.add_hardware(MFCrucibleHW(self))
         self.add_measurement(MFCrucibleControlPanel(self, 'mf_crucible'))

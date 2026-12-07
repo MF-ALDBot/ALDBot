@@ -523,7 +523,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Pressure </string>
+       <string>Co-reactant Pressure </string>
       </property>
      </widget>
     </item>
@@ -664,7 +664,7 @@
        </font>
       </property>
       <property name="text">
-       <string>MO Prep Time</string>
+       <string>Precursor Prep Time</string>
       </property>
      </widget>
     </item>
@@ -794,7 +794,7 @@
        </font>
       </property>
       <property name="text">
-       <string>MO Prep</string>
+       <string>Precursor Prep</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -828,7 +828,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Duration</string>
+       <string>Co-reactant Duration</string>
       </property>
      </widget>
     </item>
@@ -840,7 +840,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Prep Time</string>
+       <string>Co-reactant Prep Time</string>
       </property>
      </widget>
     </item>
@@ -852,7 +852,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Purge Time</string>
+       <string>Co-reactant Purge Time</string>
       </property>
      </widget>
     </item>
@@ -871,7 +871,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma N2 MFC SP</string>
+       <string>Co-reactant N2 MFC SP</string>
       </property>
      </widget>
     </item>
@@ -1131,7 +1131,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Prep</string>
+       <string>Co-reactant Prep</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -1146,7 +1146,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Ar MFC SP </string>
+       <string>Co-reactant Ar MFC SP </string>
       </property>
      </widget>
     </item>
@@ -1165,7 +1165,7 @@
        </font>
       </property>
       <property name="text">
-       <string>MO Dose </string>
+       <string>Precursor Dose </string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -1201,7 +1201,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Purge</string>
+       <string>Co-reactant Purge</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -1223,7 +1223,7 @@
        </font>
       </property>
       <property name="text">
-       <string>MO Purge Time</string>
+       <string>Precursor Purge Time</string>
       </property>
      </widget>
     </item>
@@ -1268,7 +1268,7 @@
        </font>
       </property>
       <property name="text">
-       <string>MO Purge</string>
+       <string>Precursor Purge</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -1376,7 +1376,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Plasma Dose</string>
+       <string>Co-reactant Dose</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>

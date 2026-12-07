@@ -60,25 +60,25 @@ ALDBot/
 
 ## The ALD cycle
 
-Each experiment runs a fixed number of ALD cycles (`Number_of_ALD_cycles`, 25 in this study), where each cycle consists of a metal-organic (TDMAT) half-cycle followed by a plasma half-cycle. The per-cycle parameters exposed as `ald_run_measure` settings are:
+Each experiment runs a fixed number of ALD cycles (`Number_of_ALD_cycles`, 25 in this study), where each cycle consists of a precursor half-cycle (TDMAT in this study) followed by a co-reactant half-cycle (O₂ plasma in this study). Setting keys containing `plasma` refer to the co-reactant half-cycle; the keys keep their original names so that existing configuration files and published data remain valid. The per-cycle parameters exposed as `ald_run_measure` settings are:
 
 | Step | Parameter | Description |
 |---|---|---|
-| MO prep | `ALD_prep_time` | Time to stabilize process pressure/Ar flow before precursor dose |
-| MO dose | `precursor_dose_time` | TDMAT dose valve open time |
+| Precursor prep | `ALD_prep_time` | Time to stabilize process pressure/Ar flow before precursor dose |
+| Precursor dose | `precursor_dose_time` | TDMAT dose valve open time |
 | | `ald_valves_delay` | Delay between dose and purge valve actuation |
 | | `process_pressure` | Chamber pressure setpoint during the precursor half-cycle |
 | | `Ar_process_flow_rate` | Ar carrier flow during the precursor half-cycle |
-| MO purge | `precursor_purge_time` / `ALD_purge_time` | Post-dose purge duration |
+| Precursor purge | `precursor_purge_time` / `ALD_purge_time` | Post-dose purge duration |
 | | `ALD_purge_flow_rate` | Ar purge line flow rate |
-| Plasma prep | `plasma_prep_time` | Time to stabilize plasma pressure/gas flows before striking plasma |
-| | `plasma_pressure` | Chamber pressure setpoint during the plasma half-cycle |
-| Plasma dose | `plasma_duration` | RF-on exposure time |
+| Co-reactant prep | `plasma_prep_time` | Time to stabilize co-reactant pressure/gas flows before the co-reactant dose (striking the plasma) |
+| | `plasma_pressure` | Chamber pressure setpoint during the co-reactant half-cycle |
+| Co-reactant dose | `plasma_duration` | Co-reactant dose time (RF-on plasma exposure time) |
 | | `RF_power_setpoint` | Forward RF power |
-| | `H2_plasma_flow_rate`, `N2_plasma_flow_rate`, `Ar_plasma_flow_rate` | Plasma gas flow rates - note that this study used O2 instead of H2, and did not use N2 |
+| | `H2_plasma_flow_rate`, `N2_plasma_flow_rate`, `Ar_plasma_flow_rate` | Co-reactant (plasma) gas flow rates - note that this study used O2 instead of H2, and did not use N2 |
 | | `LC_preset`, `TC_preset` | Matching network capacitor presets |
-| Plasma purge | `plasma_purge_time` | Post-plasma purge duration |
-| | `ALD_purge_plasma_flow_rate` | Ar purge flow used during the plasma purge |
+| Co-reactant purge | `plasma_purge_time` | Post-co-reactant purge duration |
+| | `ALD_purge_plasma_flow_rate` | Ar purge flow used during the co-reactant purge |
 
 Film thickness is read from the FilmSense ellipsometer once per cycle; growth rate is derived from consecutive thickness readings in `ald_data_processing.py`.
 
@@ -93,7 +93,7 @@ Film thickness is read from the FilmSense ellipsometer once per cycle; growth ra
 | `ald_robot_fixed` | `ald_robot_fixedParams_exps.py` | Repeats a single fixed parameter set (`config['params']`) for `num_runs` experiments |
 | `ald_robot_sweep` | `ald_param_sweep_measure.py` | Sweeps one parameter at a time over a linear grid (starting from the middle and alternating outward), all other parameters held fixed — used for the independent validation sweeps |
 
-Each driver is configured with a JSON file (`campaign_config_file` setting) specifying, among other things, `modeled_params`, `param_limits`, `model_output_param`, `output_deviation_variable`, `num_runs`, `num_RMSE_trials`, and — for `ald_robot` — the import paths (`module:ClassName`) of the GP model (`gp_model`) and optimizer function (`optimizer`) to use, and a `prior_datasets_dir` of prior `.h5` runs to seed the model with.
+Each driver is configured with a JSON file (`campaign_config_file` setting).
 
 ## Installation
 

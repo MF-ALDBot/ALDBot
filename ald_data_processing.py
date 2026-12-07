@@ -3,6 +3,45 @@ import numpy as np
 import pandas as pd
 import os
 from scipy.stats import linregress
+from datetime import datetime, timezone
+
+# Reactor-condition readbacks stored in every run's HDF5 file. ScopeFoundry writes a snapshot of
+# all hardware settings when the file is created, i.e. at the start of the run before the first
+# ALD cycle, so these values describe the reactor state each experiment started from.
+# (output column, hardware component, setting name)
+START_CONDITION_READBACKS = [
+    ('start_substrate_temp_C',         'productivity_plc',        'AIF32_substrate_temp'),
+    ('start_chamber_pressure_Torr',    'Pfeiffer_Chamber_Gauge',  'gauge1_pressure_scaled'),
+    ('start_baratron_pressure_mTorr',  'productivity_plc',        'BNC1_baritron_gauge_mTorr'),
+    ('start_precursor_temp_C',         'pico_tc08',               'precursor1'),
+    ('start_precursor_backup_temp_C',  'pico_tc08',               'precursor1_backup'),
+]
+
+
+def _utc_iso(t):
+    return datetime.fromtimestamp(float(t), tz=timezone.utc).isoformat()
+
+
+def read_run_timing_and_conditions(hf):
+    """Run timestamps and start-of-run reactor readbacks from an open ald_run HDF5 file.
+    Missing entries (e.g. older files or disconnected hardware) are returned as NaN / None."""
+    info = {}
+    t_start = hf.attrs.get('time_id', np.nan)  # unix epoch seconds, set when the run starts
+    info['run_start_time_unix'] = float(t_start)
+    info['run_start_time_utc'] = _utc_iso(t_start) if np.isfinite(t_start) else None
+
+    cycle_t = np.asarray(hf['measurement/ald_run'].get('cycle_start_time', []), dtype=float)
+    cycle_t = cycle_t[cycle_t > 0]  # unused entries stay 0 if the run was interrupted
+    info['last_cycle_start_time_utc'] = _utc_iso(cycle_t[-1]) if cycle_t.size else None
+    info['num_cycles_started'] = int(cycle_t.size)
+
+    for column, hw_name, setting in START_CONDITION_READBACKS:
+        try:
+            info[column] = float(hf[f'hardware/{hw_name}/settings'].attrs[setting])
+        except (KeyError, TypeError, ValueError):
+            info[column] = np.nan
+    return info
+
 
 def process_ald(data_file_path):
 
@@ -14,6 +53,7 @@ def process_ald(data_file_path):
         settings['sample'] = hf['app/settings'].attrs['sample']
 
         temperature = hf['hardware/productivity_plc/settings'].attrs['PID_SetPoint']
+        timing_and_conditions = read_run_timing_and_conditions(hf)
 
     sample_name = settings['Sample_name']
     cycle_count = settings['Number_of_ALD_cycles']
@@ -56,6 +96,7 @@ def process_ald(data_file_path):
     settings['dep_rate_direct'] = gpc_easy
     settings['dep_rate_deviation'] = dep_rate_deviation
     settings['fit_diff_variation'] = fit_diff_variation
+    settings.update(timing_and_conditions)
 
 
     settings_to_write = pd.DataFrame(settings, index=[settings['run_id']])
