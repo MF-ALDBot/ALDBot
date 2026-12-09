@@ -80,6 +80,8 @@ Each experiment runs a fixed number of ALD cycles (`Number_of_ALD_cycles`, 25 in
 | Co-reactant purge | `plasma_purge_time` | Post-co-reactant purge duration |
 | | `ALD_purge_plasma_flow_rate` | Ar purge flow used during the co-reactant purge |
 
+`precursor_purge_time` and `ALD_purge_time` are two consecutive parts of the precursor purge: `precursor_purge_time` is timed by the PLC as the last step of its dose valve sequence, and `ALD_purge_time` follows it, timed by the ALDBot software with the ALD purge line open. Both can be set independently, but the campaign scripts set `precursor_purge_time` equal to `ALD_purge_time`, so the two columns are identical in all published data and were treated as a single parameter (precursor purge time). The total post-dose purge is the sum of both, i.e. twice this value.
+
 Film thickness is read from the FilmSense ellipsometer once per cycle; growth rate is derived from consecutive thickness readings in `ald_data_processing.py`.
 
 ## Campaign modes
