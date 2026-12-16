@@ -6,6 +6,8 @@ Instrument-control code for the automated PE-ALD (plasma-enhanced atomic layer d
 > M.B. Alghalayini\*, T. Kodalle\*, A. Gashi, A. Razumtcev, M. Surendran, S. Aloni, A.M. Schwartzberg, E.S. Barnard
 > *Digital Discovery*, 2026 (DOI: TBD)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297276.svg)](https://doi.org/10.5281/zenodo.25297276)
+
 This repository is the [ScopeFoundry](https://github.com/ScopeFoundry/ScopeFoundry)-based application that runs the experimental components of ALDBot: it drives the gas/vacuum/RF hardware through a fixed ALD cycle state machine, reads growth rate in situ via spectroscopic ellipsometry, and — for active-learning campaigns — queries a Gaussian process (GP) model after every experiment to choose the next set of process parameters. Post-campaign analysis (RMSE, information gain, SHAP) is done separately in [Raw_Data_Analysis](https://github.com/MF-ALDBot/Raw_Data_Analysis), which consumes the JSON/HDF5 output produced here.
 
 ## Hardware controlled
@@ -144,6 +146,8 @@ Live instrument state and per-run measurements are saved as timestamped HDF5 fil
 ## Citation
 
 If you use this code, please cite:
+
+The repository itself is archived on Zenodo: v1.0.0 is [10.5281/zenodo.25297277](https://doi.org/10.5281/zenodo.25297277); [10.5281/zenodo.25297276](https://doi.org/10.5281/zenodo.25297276) always resolves to the latest version.
 
 ```
 @article{alghalayini2026aldbot,
